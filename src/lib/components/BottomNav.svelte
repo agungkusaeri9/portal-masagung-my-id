@@ -1,15 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { technologyMenuItems, type NavMenuItem } from '$lib/data/technologies';
 
-	interface MoreItem {
-		title: string;
-		href?: string;
-		badge?: string;
-		isSoon?: boolean;
-		isExternal?: boolean;
-	}
+	type MoreItem = NavMenuItem;
 
 	let activeSheet = $state<string | null>(null);
+	let expandedTechGroups = $state<Record<string, boolean>>({});
 
 	function toggleSheet(id: string) {
 		activeSheet = activeSheet === id ? null : id;
@@ -17,6 +13,10 @@
 
 	function closeSheet() {
 		activeSheet = null;
+	}
+
+	function toggleTechGroup(title: string) {
+		expandedTechGroups[title] = !expandedTechGroups[title];
 	}
 
 	const appsItems = [
@@ -65,15 +65,7 @@
 			{ title: 'General & Daily English', href: '/growth/english/general', badge: 'Active' },
 			{ title: 'IOT', badge: 'Soon', isSoon: true }
 		]},
-		{ label: 'Technologies', items: [
-			{ title: '.NET Core', badge: 'Soon', isSoon: true },
-			{ title: 'NestJS', badge: 'Soon', isSoon: true },
-			{ title: 'React.js & Svelte', badge: 'Soon', isSoon: true },
-			{ title: 'Logging & Tracing', badge: 'Soon', isSoon: true },
-			{ title: 'Security & Auth', badge: 'Soon', isSoon: true },
-			{ title: 'Database & Caching', badge: 'Soon', isSoon: true },
-			{ title: 'Message Broker', badge: 'Soon', isSoon: true }
-		]},
+		{ label: 'Technologies', items: technologyMenuItems },
 		{ label: 'Challenges', items: [
 			{ title: '.NET Mid → Advanced', href: '/challenges/dotnet', badge: 'Active' },
 			{ title: 'K6 Load Testing', href: '/challenges/k6', badge: 'Active' },
@@ -210,7 +202,74 @@
 						<div class="mb-3 last:mb-0">
 							<div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1.5">{group.label}</div>
 							{#each group.items as item}
-								{#if item.href && !item.isSoon}
+								{#if item.children}
+									{@const isExpanded = !!expandedTechGroups[item.title]}
+									<div class="mb-1.5 last:mb-0 rounded-xl bg-slate-50/90 p-2.5">
+										<button
+											type="button"
+											onclick={() => toggleTechGroup(item.title)}
+											class="w-full flex items-center justify-between text-left cursor-pointer"
+											aria-expanded={isExpanded}
+										>
+											<div class="pr-2">
+												<p class="text-sm font-semibold text-slate-800">{item.title}</p>
+												{#if item.desc}
+													<p class="text-[11px] text-slate-500">{item.desc}</p>
+												{/if}
+											</div>
+											<div class="flex items-center gap-1.5 shrink-0">
+												<span class="px-1.5 py-0.5 text-[9px] font-semibold rounded-md bg-slate-200/70 text-slate-600">
+													{item.children.length}
+												</span>
+												<svg
+													class="w-4 h-4 text-slate-400 transition-transform duration-200 {isExpanded ? 'rotate-180 text-indigo-600' : ''}"
+													fill="none"
+													stroke="currentColor"
+													viewBox="0 0 24 24"
+												>
+													<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+												</svg>
+											</div>
+										</button>
+										{#if isExpanded}
+											<div class="pl-3 border-l-2 border-indigo-200 space-y-1 mt-2">
+												{#each item.children as sub}
+													{#if sub.href && !sub.isSoon}
+														<a
+															href={sub.href}
+															target={sub.isExternal ? '_blank' : '_self'}
+															rel={sub.isExternal ? 'noopener noreferrer' : ''}
+															onclick={closeSheet}
+															class="flex items-center justify-between p-2 rounded-lg hover:bg-white transition"
+														>
+															<div>
+																<p class="text-xs font-semibold text-slate-700">{sub.title}</p>
+																{#if sub.desc}
+																	<p class="text-[10px] text-slate-500">{sub.desc}</p>
+																{/if}
+															</div>
+															{#if sub.badge}
+																<span class="px-1.5 py-0.5 text-[9px] font-semibold rounded-md {sub.badge === 'Active' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-indigo-50 text-indigo-600 border border-indigo-100'} shrink-0">{sub.badge}</span>
+															{/if}
+														</a>
+													{:else}
+														<div class="flex items-center justify-between gap-2 p-2 rounded-lg opacity-80">
+															<div>
+																<p class="text-xs font-semibold text-slate-700">{sub.title}</p>
+																{#if sub.desc}
+																	<p class="text-[10px] text-slate-400">{sub.desc}</p>
+																{/if}
+															</div>
+															{#if sub.badge}
+																<span class="px-1.5 py-0.5 text-[9px] font-semibold rounded-md bg-amber-50 text-amber-700 border border-amber-200 shrink-0">{sub.badge}</span>
+															{/if}
+														</div>
+													{/if}
+												{/each}
+											</div>
+										{/if}
+									</div>
+								{:else if item.href && !item.isSoon}
 									<a
 										href={item.href}
 										target={item.isExternal ? '_blank' : '_self'}

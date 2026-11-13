@@ -13,29 +13,23 @@ export const load: PageServerLoad = async ({ locals }) => {
 export const actions: Actions = {
 	default: async ({ request, cookies }) => {
 		const data = await request.formData();
-		const username = data.get('username')?.toString().trim() ?? '';
-		const password = data.get('password')?.toString() ?? '';
+		const password = data.get('password')?.toString().trim() ?? '';
 
-		if (!username || !password) {
+		if (!password) {
 			return fail(400, {
-				error: 'Username dan password wajib diisi.',
-				username
+				error: 'Kode akses / password wajib diisi.'
 			});
 		}
 
-		// Validasi kredensial statis
-		const isValidUsername = username === VALID_CREDENTIALS.username;
-		const isValidPassword = password === VALID_CREDENTIALS.password;
-
-		if (!isValidUsername || !isValidPassword) {
+		// Validasi kode akses statis
+		if (password !== VALID_CREDENTIALS.password) {
 			return fail(400, {
-				error: 'Username atau password tidak valid. Silakan periksa kembali.',
-				username
+				error: 'Kode akses tidak valid. Silakan periksa kembali.'
 			});
 		}
 
-		// Set HttpOnly secure session cookie
-		setSessionCookie(cookies, username);
+		// Set HttpOnly secure session cookie dengan user default
+		setSessionCookie(cookies, VALID_CREDENTIALS.username);
 
 		// Redirect ke portal setelah login sukses
 		throw redirect(303, '/');

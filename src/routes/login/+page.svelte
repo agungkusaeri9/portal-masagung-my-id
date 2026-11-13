@@ -31,7 +31,7 @@
 					</svg>
 				</div>
 				<h1 class="text-2xl font-bold tracking-tight text-slate-900">Portal Akses</h1>
-				<p class="text-sm text-slate-500 mt-1.5">Masuk dengan akun terverifikasi untuk melanjutkan</p>
+				<p class="text-sm text-slate-500 mt-1.5">Masukkan kode akses untuk melanjutkan</p>
 			</div>
 
 			<!-- Error Alert -->
@@ -56,34 +56,10 @@
 					};
 				}}
 			>
-				<!-- Username Field -->
-				<div>
-					<label for="username" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-						Username
-					</label>
-					<div class="relative">
-						<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-							</svg>
-						</div>
-						<input
-							id="username"
-							name="username"
-							type="text"
-							required
-							autocomplete="username"
-							value={form?.username ?? ''}
-							placeholder="username"
-							class="w-full pl-11 pr-4 py-3 bg-slate-50/80 hover:bg-white focus:bg-white border border-slate-200 text-slate-900 placeholder-slate-400 text-sm rounded-xl focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/10 transition duration-150 ease-in-out"
-						/>
-					</div>
-				</div>
-
-				<!-- Password Field -->
+				<!-- Password / Access Code Field -->
 				<div>
 					<label for="password" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-						Password
+						Kode Akses / Password
 					</label>
 					<div class="relative">
 						<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -95,9 +71,10 @@
 							id="password"
 							name="password"
 							type={showPassword ? 'text' : 'password'}
+							inputmode="numeric"
 							required
 							autocomplete="current-password"
-							placeholder="••••••••••••"
+							placeholder="••••••"
 							class="w-full pl-11 pr-11 py-3 bg-slate-50/80 hover:bg-white focus:bg-white border border-slate-200 text-slate-900 placeholder-slate-400 text-sm rounded-xl focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/10 transition duration-150 ease-in-out"
 						/>
 						<button

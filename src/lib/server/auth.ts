@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 // Kredensial statis (disimpan di server-side, tidak pernah terekspos ke browser client)
 export const VALID_CREDENTIALS = {
 	username: 'agungkusaeri9',
-	password: 'Login.php123'
+	password: '112233'
 };
 
 const SESSION_COOKIE_NAME = 'portal_session';
