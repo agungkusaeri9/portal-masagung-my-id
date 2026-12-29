@@ -97,6 +97,24 @@
 					]
 				},
 				{
+					title: 'IT Infrastructure',
+					desc: '14 modul Fundamentals & DevOps (Linux, Net, Docker, CI/CD, Observability)',
+					href: '/growth/it-infrastructure',
+					badge: 'Active'
+				},
+				{
+					title: 'Security Fundamentals',
+					desc: '7 modul CIA Triad, OWASP Top 10, Auth, Hardening, Lab & VA',
+					href: '/growth/security',
+					badge: 'Active'
+				},
+				{
+					title: 'DevSecOps & Advanced Infra',
+					desc: '7 modul Terraform, Ansible, Cloud, Container Sec, SAST/DAST, Vault & IR',
+					href: '/growth/devsecops',
+					badge: 'Active'
+				},
+				{
 					title: 'IOT',
 					desc: 'Internet of Things, mikrokontroler & sensor ekosistem',
 					badge: 'Soon',

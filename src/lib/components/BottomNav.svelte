@@ -63,6 +63,9 @@
 		{ label: 'Growth', items: [
 			{ title: 'Work & Career English', href: '/growth/english', badge: 'Active' },
 			{ title: 'General & Daily English', href: '/growth/english/general', badge: 'Active' },
+			{ title: 'IT Infrastructure', href: '/growth/it-infrastructure', badge: 'Active' },
+			{ title: 'Security Fundamentals', href: '/growth/security', badge: 'Active' },
+			{ title: 'DevSecOps & Advanced Infra', href: '/growth/devsecops', badge: 'Active' },
 			{ title: 'IOT', badge: 'Soon', isSoon: true }
 		]},
 		{ label: 'Technologies', items: technologyMenuItems },
