@@ -61,6 +61,7 @@
 
 	const moreItems: { label: string; items: MoreItem[] }[] = [
 		{ label: 'Growth', items: [
+			{ title: 'Daily Vocabulary', href: '/growth/english/vocabulary', badge: 'Active' },
 			{ title: 'Work & Career English', href: '/growth/english', badge: 'Active' },
 			{ title: 'General & Daily English', href: '/growth/english/general', badge: 'Active' },
 			{ title: 'IT Infrastructure', href: '/growth/it-infrastructure', badge: 'Active' },

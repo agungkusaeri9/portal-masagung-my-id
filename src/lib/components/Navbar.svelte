@@ -83,6 +83,12 @@
 					desc: 'Pengembangan kemampuan bahasa Inggris harian & profesional',
 					children: [
 						{
+							title: 'Daily Vocabulary',
+							desc: '50 kosakata sehari-hari, cara baca, arti & contoh kalimat',
+							href: '/growth/english/vocabulary',
+							badge: 'Active'
+						},
+						{
 							title: 'Work & Career English',
 							desc: '50 modul standup, PR, meeting, architecture & interview',
 							href: '/growth/english',
