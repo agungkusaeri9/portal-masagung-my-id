@@ -314,8 +314,9 @@
 													</svg>
 												</div>
 
-												<!-- Flyout Submenu Panel (muncul ke arah kiri agar tidak keluar viewport) -->
-												<div class="absolute right-full top-0 mr-1.5 w-72 max-h-[70vh] overflow-y-auto rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-300/30 p-1.5 invisible opacity-0 group-hover/sub:visible group-hover/sub:opacity-100 transition-all duration-150 z-50">
+												<!-- Flyout Submenu Panel (muncul ke arah kanan) -->
+												<div class="absolute left-full top-0 pl-1.5 invisible opacity-0 group-hover/sub:visible group-hover/sub:opacity-100 transition-all duration-150 z-50">
+													<div class="w-72 max-h-[70vh] overflow-y-auto rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-300/30 p-1.5">
 													<div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
 														{menu.id === 'projects' ? `${item.title} Portals` : item.title}
 													</div>
@@ -363,6 +364,7 @@
 															</div>
 														{/if}
 													{/each}
+													</div>
 												</div>
 											</div>
 										{:else if item.isSoon || !item.href}
